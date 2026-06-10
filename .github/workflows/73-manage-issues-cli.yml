@@ -5,8 +5,12 @@ jobs:
   issue-management:
     runs-on: ubuntu-latest
     permissions:
+      contents: read
       issues: write
     steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
       - name: Create an Issue
         run: |
           gh issue create \
