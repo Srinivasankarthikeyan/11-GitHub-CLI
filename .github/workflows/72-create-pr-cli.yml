@@ -1,0 +1,25 @@
+name: 72. Create PR via CLI
+on:
+  push:
+    branches:
+      - 'feature/*'
+
+jobs:
+  create-pr:
+    runs-on: ubuntu-latest
+    permissions:
+      pull-requests: write
+      contents: read
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Create Pull Request
+        run: |
+          gh pr create \
+            --title "Automated PR: ${{ github.ref_name }}" \
+            --body "This PR was automatically created by a GitHub Action." \
+            --base main \
+            --head ${{ github.ref_name }}
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}

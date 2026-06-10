@@ -1,0 +1,22 @@
+name: 73. Manage Issues via CLI
+on: [workflow_dispatch]
+
+jobs:
+  issue-management:
+    runs-on: ubuntu-latest
+    permissions:
+      issues: write
+    steps:
+      - name: Create an Issue
+        run: |
+          gh issue create \
+            --title "System Health Check Failure" \
+            --body "The automated health check found issues in the production environment." \
+            --label "bug,high-priority"
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+
+      - name: List Open Issues
+        run: gh issue list --label "bug"
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}

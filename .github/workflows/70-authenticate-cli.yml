@@ -1,0 +1,25 @@
+name: 70. Authenticate CLI
+on: [workflow_dispatch]
+
+jobs:
+  auth-demo:
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+      pull-requests: read
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Authenticate and Check CLI Version
+        run: |
+          gh --version
+          # Verification of authentication status
+          gh auth status
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+
+      - name: List Pull Requests using CLI
+        run: gh pr list --limit 5
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
